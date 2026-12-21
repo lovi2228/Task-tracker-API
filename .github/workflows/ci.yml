@@ -35,3 +35,6 @@ jobs:
 
       - name: Run automated tests
         run: pytest -v
+
+      - name: Build Docker Image
+        run: docker build -t task-tracker-api:latest .
