@@ -31,9 +31,7 @@ coverage.xml
 
 # Alembic backup files
 alembic/versions_backup/
+alembic/versions_old_backup/
 
 # Local database backups
 *.sql
-
-# # Old migration backups
-# alembic/versions_backup/
