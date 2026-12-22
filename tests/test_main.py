@@ -1,34 +1,3 @@
-from fastapi.testclient import TestClient
-from app.main import app
-from app.database import Base,get_db
-
-client = TestClient(app)
-
-
-def test_health_check():
-    response = client.get("/health")
-
-    assert response.status_code == 200
-    assert response.json() == {"status": "Healthy"}
-
-
-def test_register_user():
-    user_data = {
-        "username": "testuser",
-        "email": "testuser@gmail.com",
-        "password": "testpassword123"
-    }
-
-    response = client.post("/register", json=user_data)
-
-    assert response.status_code == 201
-
-    data = response.json()
-
-    assert data["username"] == "testuser"
-    assert data["email"] == "testuser@gmail.com"
-    assert "hashed_password" not in data
-    
 import pytest
 
 from fastapi.testclient import TestClient
