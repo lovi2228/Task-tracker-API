@@ -1,7 +1,7 @@
 
 services:
   web:
-    build: lovii28/task-tracker-api:latest
+    image: lovii28/task-tracker-api:latest
     container_name: task-tracker-api
     ports:
       - "8000:8000"
