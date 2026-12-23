@@ -1,5 +1,5 @@
 // Set this to your deployed API URL when accessing the frontend from another host.
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "";
 const PAGE_SIZE = 10;
 
 const $ = (id) => document.getElementById(id);

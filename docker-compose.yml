@@ -1,7 +1,6 @@
 
 services:
   web:
-
     image: lovii28/task-tracker-api:latest
     container_name: task-tracker-api
     ports:
@@ -26,6 +25,16 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: task-tracker-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - web
     restart: unless-stopped
 
 volumes:
