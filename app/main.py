@@ -1,4 +1,5 @@
 from fastapi import FastAPI,HTTPException,Depends,status
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -20,6 +21,13 @@ app=FastAPI(
     title="Task Tracker API",
     description="A REST API for managing tasks",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5500"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Base.metadata.create_all(bind=engine)
